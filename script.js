@@ -41,7 +41,6 @@ if (chatInput) chatInput.addEventListener("keydown", (event) => {
 });
 
 // Kostenlose KI-API – Pollinations, ohne Key
-// Einfach eine Frage stellen, die Antwort kommt direkt von der API.
 async function askAI() {
   const input = document.getElementById("ai-input");
   const answer = document.getElementById("ai-answer");
@@ -65,6 +64,55 @@ const aiInput = document.getElementById("ai-input");
 if (aiInput) aiInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") askAI();
 });
+
+// Supabase – Server + Anmeldung
+// Hier deine eigenen Werte aus Supabase eintragen:
+// Supabase Dashboard > Project Settings > API > Project URL + anon public key
+const SUPABASE_URL = "DEINE_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "DEIN_SUPABASE_ANON_KEY";
+const supabaseConfigured = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY !== "DEIN_SUPABASE_ANON_KEY";
+const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+function setAuthStatus(text) {
+  const status = document.getElementById("auth-status");
+  if (status) status.textContent = text;
+}
+
+function getAuthCredentials() {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  return { email, password };
+}
+
+async function signUp() {
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  const { email, password } = getAuthCredentials();
+  if (!email || !password) return setAuthStatus("Bitte E-Mail und Passwort eingeben.");
+  const { error } = await supabaseClient.auth.signUp({ email, password });
+  setAuthStatus(error ? "Fehler bei Sign Up: " + error.message : "Account erstellt! Check deine E-Mails zur Bestätigung.");
+}
+
+async function signIn() {
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  const { email, password } = getAuthCredentials();
+  if (!email || !password) return setAuthStatus("Bitte E-Mail und Passwort eingeben.");
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  setAuthStatus(error ? "Fehler bei Sign In: " + error.message : "Angemeldet als " + (data.user && data.user.email));
+}
+
+async function logOut() {
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  await supabaseClient.auth.signOut();
+  setAuthStatus("Abgemeldet.");
+}
+
+const signupBtn = document.getElementById("signup-btn");
+if (signupBtn) signupBtn.addEventListener("click", signUp);
+const signinBtn = document.getElementById("signin-btn");
+if (signinBtn) signinBtn.addEventListener("click", signIn);
+const logoutBtn = document.getElementById("logout-btn");
+if (logoutBtn) logoutBtn.addEventListener("click", logOut);
+if (!supabaseConfigured) setAuthStatus("Supabase noch nicht eingerichtet – trag in script.js deine URL und deinen anon Key ein.");
 
 renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
