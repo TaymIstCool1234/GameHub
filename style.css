@@ -26,8 +26,12 @@ section li:last-child { border-bottom: none; }
 .oauth-buttons button:hover { background: #e5e7eb; }
 #apple-btn { background: #000000; color: #ffffff; border: 1px solid #2d2d4d; }
 #apple-btn:hover { background: #1a1a2e; }
-#microsoft-btn { background: #0078d4; color: #ffffff; }
+#microsoft-btn { display: none; background: #0078d4; color: #ffffff; }
 #microsoft-btn:hover { background: #0067b8; }
+/* Microsoft-Anmeldung nur auf dem PC (großer Bildschirm + Maus) */
+@media (min-width: 1024px) and (pointer: fine) {
+  #microsoft-btn { display: block; }
+}
 .chat-input { display: flex; gap: 8px; margin-top: 12px; }
 .chat-input input { flex: 1; background: #1a1a2e; border: 1px solid #2d2d4d; border-radius: 12px; color: #ffffff; padding: 12px; font-size: 16px; }
 .chat-input input::placeholder { color: #8b8fa8; }
