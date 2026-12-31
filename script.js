@@ -67,7 +67,7 @@ async function signUp() {
   const { email, password } = getAuthCredentials();
   if (!email || !password) return setAuthStatus("Bitte E-Mail und Passwort eingeben.");
   const { error } = await supabaseClient.auth.signUp({ email, password });
-  setAuthStatus(error ? "Fehler bei Sign Up: " + error.message : "Account erstellt! Check deine E-Mails zur Bestätigung.");
+  setAuthStatus(error ? "Fehler bei Sign Up: " + error.message : "Account erstellt! Du bist jetzt angemeldet.");
 }
 
 async function signIn() {
