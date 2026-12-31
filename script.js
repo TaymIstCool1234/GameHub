@@ -20,26 +20,6 @@ function renderGames() {
   if (count) count.textContent = games.length;
 }
 
-// Chat mit Freunden – Nachrichten erscheinen direkt auf der Seite
-function sendChatMessage() {
-  const input = document.getElementById("chat-input");
-  const messages = document.getElementById("chat-messages");
-  if (!input || !messages) return;
-  const text = input.value.trim();
-  if (!text) return;
-  const li = document.createElement("li");
-  li.textContent = "Du: " + text;
-  messages.appendChild(li);
-  input.value = "";
-}
-
-const sendButton = document.getElementById("chat-send");
-if (sendButton) sendButton.addEventListener("click", sendChatMessage);
-const chatInput = document.getElementById("chat-input");
-if (chatInput) chatInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") sendChatMessage();
-});
-
 // Kostenlose KI-API – Pollinations, ohne Key
 async function askAI() {
   const input = document.getElementById("ai-input");
@@ -66,10 +46,8 @@ if (aiInput) aiInput.addEventListener("keydown", (event) => {
 });
 
 // Supabase – Server + Anmeldung
-// Hier deine eigenen Werte aus Supabase eintragen:
-// Supabase Dashboard > Project Settings > API > Project URL + anon public key
-const SUPABASE_URL = "DEINE_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "DEIN_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://ilnzbkylgjsrqtywunyy.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlsbnpia3lsZ2pzcnF0eXd1bnl5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg3MDM0NjgsImV4cCI6MjExNDI3OTQ2OH0.qG-RMIzl3oY-BOqZcjWnqC-SUojWLakNFExvS9L84JA";
 const supabaseConfigured = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY !== "DEIN_SUPABASE_ANON_KEY";
 const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -85,7 +63,7 @@ function getAuthCredentials() {
 }
 
 async function signUp() {
-  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet.");
   const { email, password } = getAuthCredentials();
   if (!email || !password) return setAuthStatus("Bitte E-Mail und Passwort eingeben.");
   const { error } = await supabaseClient.auth.signUp({ email, password });
@@ -93,7 +71,7 @@ async function signUp() {
 }
 
 async function signIn() {
-  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet.");
   const { email, password } = getAuthCredentials();
   if (!email || !password) return setAuthStatus("Bitte E-Mail und Passwort eingeben.");
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -101,7 +79,7 @@ async function signIn() {
 }
 
 async function logOut() {
-  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet.");
   await supabaseClient.auth.signOut();
   setAuthStatus("Abgemeldet.");
 }
@@ -109,7 +87,7 @@ async function logOut() {
 // Anmeldung mit Google, Apple und Microsoft (PC)
 // In Supabase unter Authentication > Providers müssen Google, Apple und Azure (Microsoft) aktiviert sein.
 async function signInWithProvider(provider, name) {
-  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet.");
   const { error } = await supabaseClient.auth.signInWithOAuth({ provider });
   if (error) setAuthStatus("Fehler bei " + name + ": " + error.message);
 }
@@ -126,8 +104,51 @@ const appleBtn = document.getElementById("apple-btn");
 if (appleBtn) appleBtn.addEventListener("click", () => signInWithProvider("apple", "Apple"));
 const microsoftBtn = document.getElementById("microsoft-btn");
 if (microsoftBtn) microsoftBtn.addEventListener("click", () => signInWithProvider("azure", "Microsoft"));
-if (!supabaseConfigured) setAuthStatus("Supabase noch nicht eingerichtet – trag in script.js deine URL und deinen anon Key ein.");
 
+// Chat mit Freunden – online in Supabase gespeichert
+function addChatMessageToList(sender, text) {
+  const messages = document.getElementById("chat-messages");
+  if (!messages) return;
+  const li = document.createElement("li");
+  li.textContent = sender + ": " + text;
+  messages.appendChild(li);
+}
+
+async function loadChatMessages() {
+  if (!supabaseClient) return;
+  const { data, error } = await supabaseClient.from("messages").select("user_email, content").order("created_at", { ascending: true }).limit(50);
+  if (error || !data) return;
+  data.forEach((row) => addChatMessageToList(row.user_email || "Freund", row.content));
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById("chat-input");
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  if (!supabaseClient) {
+    addChatMessageToList("Du", text);
+    return;
+  }
+  const { data } = await supabaseClient.auth.getUser();
+  const email = data && data.user ? data.user.email : "Gast";
+  const { error } = await supabaseClient.from("messages").insert({ user_email: email, content: text });
+  if (error) {
+    addChatMessageToList("Du", text);
+    return;
+  }
+  addChatMessageToList(email, text);
+}
+
+const sendButton = document.getElementById("chat-send");
+if (sendButton) sendButton.addEventListener("click", sendChatMessage);
+const chatInput = document.getElementById("chat-input");
+if (chatInput) chatInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") sendChatMessage();
+});
+
+loadChatMessages();
 renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
 // addGame("Minecraft");
