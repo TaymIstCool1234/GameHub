@@ -1,14 +1,25 @@
-/* GameHub – Design */
+/* GameHub – Dark Game UI, inspiriert vom Beispiel */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, Arial, sans-serif; background: #0f1226; color: #ffffff; min-height: 100vh; }
-header { background: linear-gradient(90deg, #7c5cff, #2563eb); padding: 40px 20px; text-align: center; }
-header h1 { font-size: 48px; text-transform: uppercase; letter-spacing: 2px; }
-header p { color: #d9d4ff; margin-top: 8px; font-size: 18px; }
-main { max-width: 800px; margin: 0 auto; padding: 24px 16px 48px; }
-section { background: #1a1a2e; border: 1px solid #2d2d4d; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-section h2 { color: #a78bfa; margin-bottom: 12px; }
-section p, section li { color: #b8bdd6; line-height: 1.5; }
+body { font-family: system-ui, Arial, sans-serif; background: #0b0b14; color: #ffffff; min-height: 100vh; }
+.banner { background: linear-gradient(120deg, #1e1b4b, #7c5cff 45%, #0ea5e9); padding: 64px 20px 32px; text-align: center; }
+.banner-text { font-size: 42px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+section { background: #14141f; border: 1px solid #26263a; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+section h2 { color: #e5e7eb; margin-bottom: 12px; font-size: 20px; }
+section h2 .count { color: #7c5cff; font-size: 14px; }
+.profile { display: flex; align-items: center; gap: 16px; margin-top: -48px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #7c5cff, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; border: 3px solid #0b0b14; flex-shrink: 0; }
+.profile-info { flex: 1; }
+.profile-info h2 { margin-bottom: 4px; }
+.profile-info p, section p, section li { color: #b8bdd6; line-height: 1.5; }
+.level { color: #60a5fa; font-weight: 800; font-size: 20px; }
+.stats-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 100px; text-align: center; background: #1a1a2e; border: 1px solid #2d2d4d; border-radius: 12px; padding: 12px; }
+.stat-label { display: block; color: #8b8fa8; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.stat-value { display: block; color: #60a5fa; font-size: 22px; font-weight: 800; margin-top: 4px; }
 section ul { list-style: none; }
-section li { padding: 8px 0; border-bottom: 1px solid #2d2d4d; }
+section li { padding: 8px 0; border-bottom: 1px solid #26263a; }
 section li:last-child { border-bottom: none; }
+.achievement-card { display: flex; gap: 12px; align-items: center; background: #1a1a2e; border: 1px solid #2d2d4d; border-radius: 12px; padding: 14px; }
+.badge { font-size: 28px; color: #facc15; }
 .hint { font-size: 14px; opacity: 0.8; margin-top: 8px; }
