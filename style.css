@@ -9,6 +9,7 @@ section h2 { color: #e5e7eb; margin-bottom: 12px; font-size: 20px; }
 section h2 .count { color: #7c5cff; font-size: 14px; }
 .profile { display: flex; align-items: center; gap: 16px; margin-top: -48px; }
 .avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #7c5cff, #2563eb); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; border: 3px solid #0b0b14; flex-shrink: 0; }
+.avatar-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #0b0b14; flex-shrink: 0; }
 .profile-info { flex: 1; }
 .profile-info h2 { margin-bottom: 4px; }
 .profile-info p, section p, section li { color: #b8bdd6; line-height: 1.5; }
@@ -28,7 +29,6 @@ section li:last-child { border-bottom: none; }
 #apple-btn:hover { background: #1a1a2e; }
 #microsoft-btn { display: none; background: #0078d4; color: #ffffff; }
 #microsoft-btn:hover { background: #0067b8; }
-/* Microsoft-Anmeldung nur auf dem PC (großer Bildschirm + Maus) */
 @media (min-width: 1024px) and (pointer: fine) {
   #microsoft-btn { display: block; }
 }
