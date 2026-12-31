@@ -20,26 +20,6 @@ function renderGames() {
   if (count) count.textContent = games.length;
 }
 
-// Chat mit Freunden – Nachrichten erscheinen direkt auf der Seite
-function sendChatMessage() {
-  const input = document.getElementById("chat-input");
-  const messages = document.getElementById("chat-messages");
-  if (!input || !messages) return;
-  const text = input.value.trim();
-  if (!text) return;
-  const li = document.createElement("li");
-  li.textContent = "Du: " + text;
-  messages.appendChild(li);
-  input.value = "";
-}
-
-const sendButton = document.getElementById("chat-send");
-if (sendButton) sendButton.addEventListener("click", sendChatMessage);
-const chatInput = document.getElementById("chat-input");
-if (chatInput) chatInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") sendChatMessage();
-});
-
 // Kostenlose KI-API – Pollinations, ohne Key
 async function askAI() {
   const input = document.getElementById("ai-input");
@@ -128,6 +108,55 @@ const microsoftBtn = document.getElementById("microsoft-btn");
 if (microsoftBtn) microsoftBtn.addEventListener("click", () => signInWithProvider("azure", "Microsoft"));
 if (!supabaseConfigured) setAuthStatus("Supabase noch nicht eingerichtet – trag in script.js deine URL und deinen anon Key ein.");
 
+// Chat mit Freunden – in Supabase gespeichert
+// Tabelle in Supabase anlegen (SQL Editor):
+// create table messages (id bigint generated always as identity primary key, user_email text, content text, created_at timestamptz default now());
+// alter table messages enable row level security;
+// create policy "Alle dürfen lesen" on messages for select using (true);
+// create policy "Angemeldete dürfen schreiben" on messages for insert with check (auth.role() = 'authenticated');
+function addChatMessageToList(sender, text) {
+  const messages = document.getElementById("chat-messages");
+  if (!messages) return;
+  const li = document.createElement("li");
+  li.textContent = sender + ": " + text;
+  messages.appendChild(li);
+}
+
+async function loadChatMessages() {
+  if (!supabaseClient) return;
+  const { data, error } = await supabaseClient.from("messages").select("user_email, content").order("created_at", { ascending: true }).limit(50);
+  if (error || !data) return;
+  data.forEach((row) => addChatMessageToList(row.user_email || "Freund", row.content));
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById("chat-input");
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  if (!supabaseClient) {
+    addChatMessageToList("Du", text);
+    return;
+  }
+  const { data } = await supabaseClient.auth.getUser();
+  const email = data && data.user ? data.user.email : "Gast";
+  const { error } = await supabaseClient.from("messages").insert({ user_email: email, content: text });
+  if (error) {
+    addChatMessageToList("Du", text);
+    return;
+  }
+  addChatMessageToList(email, text);
+}
+
+const sendButton = document.getElementById("chat-send");
+if (sendButton) sendButton.addEventListener("click", sendChatMessage);
+const chatInput = document.getElementById("chat-input");
+if (chatInput) chatInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") sendChatMessage();
+});
+
+loadChatMessages();
 renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
 // addGame("Minecraft");
