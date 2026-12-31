@@ -39,3 +39,5 @@ section li:last-child { border-bottom: none; }
 .chat-input button:hover { background: #6d4de8; }
 #chat-messages li { background: #1a1a2e; border: 1px solid #2d2d4d; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
 .ai-answer { margin-top: 12px; white-space: pre-wrap; }
+
+.logo-img { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 12px; }
