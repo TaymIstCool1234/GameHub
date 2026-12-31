@@ -2,13 +2,37 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>GameHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameHub – Mein Gaming-Profil</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>GameHub</h1>
-  <p>Mein Gaming-Profil</p>
-  <ul id="game-list"></ul>
+  <header>
+    <h1>GameHub</h1>
+    <p>Mein Gaming-Profil</p>
+  </header>
+  <main>
+    <section class="profile">
+      <h2>TaymIstCool1234</h2>
+      <p>Gamer · Level 1</p>
+      <div class="xp-bar"><div class="xp-fill"></div></div>
+      <p>0 XP</p>
+    </section>
+    <section class="games">
+      <h2>Meine Spiele</h2>
+      <ul id="game-list"></ul>
+      <p class="hint">Noch keine Spiele eingetragen.</p>
+    </section>
+    <section class="stats">
+      <h2>Statistiken</h2>
+      <p>Spiele: <span id="game-count">0</span></p>
+      <p>Stunden gespielt: 0</p>
+    </section>
+    <section class="achievements">
+      <h2>Erfolge</h2>
+      <ul><li>Willkommen bei GameHub!</li></ul>
+    </section>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>
