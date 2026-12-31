@@ -21,6 +21,13 @@ section li:last-child { border-bottom: none; }
 .auth-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .auth-buttons button { background: #7c5cff; border: none; border-radius: 12px; color: #ffffff; padding: 12px 18px; font-size: 16px; font-weight: 700; cursor: pointer; }
 .auth-buttons button:hover { background: #6d4de8; }
+.oauth-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.oauth-buttons button { background: #ffffff; border: none; border-radius: 12px; color: #0b0b14; padding: 12px 18px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.oauth-buttons button:hover { background: #e5e7eb; }
+#apple-btn { background: #000000; color: #ffffff; border: 1px solid #2d2d4d; }
+#apple-btn:hover { background: #1a1a2e; }
+#microsoft-btn { background: #0078d4; color: #ffffff; }
+#microsoft-btn:hover { background: #0067b8; }
 .chat-input { display: flex; gap: 8px; margin-top: 12px; }
 .chat-input input { flex: 1; background: #1a1a2e; border: 1px solid #2d2d4d; border-radius: 12px; color: #ffffff; padding: 12px; font-size: 16px; }
 .chat-input input::placeholder { color: #8b8fa8; }
