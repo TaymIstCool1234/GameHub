@@ -16,8 +16,11 @@ function renderGames() {
     li.textContent = game;
     list.appendChild(li);
   });
+  const count = document.getElementById("game-count");
+  if (count) count.textContent = games.length;
 }
 
+renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
 // addGame("Minecraft");
 console.log("GameHub ist bereit!");
