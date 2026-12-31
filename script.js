@@ -106,12 +106,26 @@ async function logOut() {
   setAuthStatus("Abgemeldet.");
 }
 
+// Anmeldung mit Google, Apple und Microsoft (PC)
+// In Supabase unter Authentication > Providers müssen Google, Apple und Azure (Microsoft) aktiviert sein.
+async function signInWithProvider(provider, name) {
+  if (!supabaseClient) return setAuthStatus("Supabase noch nicht eingerichtet – trag oben in script.js deine URL und deinen anon Key ein.");
+  const { error } = await supabaseClient.auth.signInWithOAuth({ provider });
+  if (error) setAuthStatus("Fehler bei " + name + ": " + error.message);
+}
+
 const signupBtn = document.getElementById("signup-btn");
 if (signupBtn) signupBtn.addEventListener("click", signUp);
 const signinBtn = document.getElementById("signin-btn");
 if (signinBtn) signinBtn.addEventListener("click", signIn);
 const logoutBtn = document.getElementById("logout-btn");
 if (logoutBtn) logoutBtn.addEventListener("click", logOut);
+const googleBtn = document.getElementById("google-btn");
+if (googleBtn) googleBtn.addEventListener("click", () => signInWithProvider("google", "Google"));
+const appleBtn = document.getElementById("apple-btn");
+if (appleBtn) appleBtn.addEventListener("click", () => signInWithProvider("apple", "Apple"));
+const microsoftBtn = document.getElementById("microsoft-btn");
+if (microsoftBtn) microsoftBtn.addEventListener("click", () => signInWithProvider("azure", "Microsoft"));
 if (!supabaseConfigured) setAuthStatus("Supabase noch nicht eingerichtet – trag in script.js deine URL und deinen anon Key ein.");
 
 renderGames();
