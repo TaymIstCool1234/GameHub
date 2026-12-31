@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GameHub – Mein Gaming-Profil</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header class="banner">
@@ -16,6 +17,17 @@
       <div class="profile-info">
         <h2>TaymIstCool1234</h2>
         <p>Beigetreten Dezember 2026</p>
+      </div>
+    </section>
+    <section class="auth">
+      <h2>Anmelden</h2>
+      <p id="auth-status" class="hint">Nicht angemeldet.</p>
+      <input id="auth-email" type="email" placeholder="E-Mail">
+      <input id="auth-password" type="password" placeholder="Passwort">
+      <div class="auth-buttons">
+        <button id="signup-btn" type="button">Sign Up</button>
+        <button id="signin-btn" type="button">Sign In / Log In</button>
+        <button id="logout-btn" type="button">Log Out</button>
       </div>
     </section>
     <section class="games">
