@@ -40,6 +40,32 @@ if (chatInput) chatInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") sendChatMessage();
 });
 
+// Kostenlose KI-API – Pollinations, ohne Key
+// Einfach eine Frage stellen, die Antwort kommt direkt von der API.
+async function askAI() {
+  const input = document.getElementById("ai-input");
+  const answer = document.getElementById("ai-answer");
+  if (!input || !answer) return;
+  const question = input.value.trim();
+  if (!question) return;
+  answer.textContent = "KI denkt nach...";
+  try {
+    const response = await fetch("https://text.pollinations.ai/" + encodeURIComponent(question));
+    if (!response.ok) throw new Error("API-Fehler");
+    answer.textContent = await response.text();
+  } catch (error) {
+    answer.textContent = "Die KI ist gerade nicht erreichbar. Versuch es später nochmal.";
+  }
+  input.value = "";
+}
+
+const aiButton = document.getElementById("ai-send");
+if (aiButton) aiButton.addEventListener("click", askAI);
+const aiInput = document.getElementById("ai-input");
+if (aiInput) aiInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") askAI();
+});
+
 renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
 // addGame("Minecraft");
