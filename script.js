@@ -122,6 +122,20 @@ async function signUp() {
   const { email, password } = getAuthCredentials();
   if (!email || !password) return setAuthStatus("Bitte E-Mail und Passwort eingeben.");
   const { error } = await supabaseClient.auth.signUp({ email, password });
+  if (!error) {
+    const nameInput = document.getElementById("auth-name");
+    const chosenName = nameInput ? nameInput.value.trim() : "";
+    if (chosenName) {
+      try {
+        const saved = JSON.parse(localStorage.getItem("gamehub-profile") || "{}");
+        localStorage.setItem("gamehub-profile", JSON.stringify({ ...saved, name: chosenName }));
+      } catch (e) {}
+      const nameEl = document.getElementById("profile-name");
+      if (nameEl) nameEl.textContent = chosenName;
+      const editName = document.getElementById("edit-name");
+      if (editName) editName.value = chosenName;
+    }
+  }
   setAuthStatus(error ? "Fehler bei Sign Up: " + error.message : "Account erstellt! Du bist jetzt angemeldet.");
 }
 
