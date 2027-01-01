@@ -51,6 +51,11 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supabaseConfigured = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY !== "DEIN_SUPABASE_ANON_KEY";
 const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
+function updateLoginVisibility(session) {
+  document.body.classList.toggle("logged-in", !!session);
+  if (session) loadChatMessages();
+}
+
 function setAuthStatus(text) {
   const status = document.getElementById("auth-status");
   if (status) status.textContent = text;
@@ -148,7 +153,10 @@ if (chatInput) chatInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") sendChatMessage();
 });
 
-loadChatMessages();
+if (supabaseClient) {
+  supabaseClient.auth.getSession().then(({ data }) => updateLoginVisibility(data && data.session));
+  supabaseClient.auth.onAuthStateChange((_event, session) => updateLoginVisibility(session));
+}
 renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
 // addGame("Minecraft");
