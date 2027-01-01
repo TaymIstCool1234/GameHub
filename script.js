@@ -4,7 +4,57 @@ const games = [];
 function addGame(name) {
   if (!name) return;
   games.push(name);
-  renderGames();
+  
+// Profil bearbeiten – leeres Profil, das man selbst ausfüllen kann (gespeichert im Browser)
+function loadProfile() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("gamehub-profile") || "null");
+    if (!saved) return;
+    const nameEl = document.getElementById("profile-name");
+    const bioEl = document.getElementById("profile-bio");
+    if (saved.name && nameEl) nameEl.textContent = saved.name;
+    if (saved.bio && bioEl) bioEl.textContent = saved.bio + (saved.fav ? " · Lieblingsspiel: " + saved.fav : "");
+    const nameInput = document.getElementById("edit-name");
+    const bioInput = document.getElementById("edit-bio");
+    const favInput = document.getElementById("edit-fav");
+    if (nameInput) nameInput.value = saved.name || "";
+    if (bioInput) bioInput.value = saved.bio || "";
+    if (favInput) favInput.value = saved.fav || "";
+  } catch (e) {}
+}
+
+function saveProfile() {
+  const name = (document.getElementById("edit-name") || {}).value || "";
+  const bio = (document.getElementById("edit-bio") || {}).value || "";
+  const fav = (document.getElementById("edit-fav") || {}).value || "";
+  try { localStorage.setItem("gamehub-profile", JSON.stringify({ name: name.trim(), bio: bio.trim(), fav: fav.trim() })); } catch (e) {}
+  const nameEl = document.getElementById("profile-name");
+  const bioEl = document.getElementById("profile-bio");
+  if (nameEl) nameEl.textContent = name.trim() || "Dein Profil";
+  if (bioEl) bioEl.textContent = bio.trim() ? bio.trim() + (fav.trim() ? " · Lieblingsspiel: " + fav.trim() : "") : "Noch nichts eingetragen – leg dein Profil unten an.";
+  const savedEl = document.getElementById("profile-saved");
+  if (savedEl) savedEl.textContent = "Profil gespeichert.";
+}
+
+const saveProfileBtn = document.getElementById("save-profile-btn");
+if (saveProfileBtn) saveProfileBtn.addEventListener("click", saveProfile);
+
+// Spiel hinzufügen
+const addGameBtn = document.getElementById("add-game-btn");
+if (addGameBtn) addGameBtn.addEventListener("click", () => {
+  const input = document.getElementById("game-input");
+  if (!input) return;
+  addGame(input.value.trim());
+  input.value = "";
+});
+const gameInput = document.getElementById("game-input");
+if (gameInput) gameInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") { addGame(event.target.value.trim()); event.target.value = ""; }
+});
+
+loadProfile();
+
+renderGames();
 }
 
 function renderGames() {
