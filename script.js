@@ -211,3 +211,13 @@ renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
 // addGame("Minecraft");
 console.log("GameHub ist bereit!");
+
+// GameHub Plus & Unlimited – Kaufen ist noch nicht eingerichtet (kein Preis, keine Zahlung angebunden)
+function planNotReady(plan) {
+  const el = document.getElementById("plans-status");
+  if (el) el.textContent = plan + " kaufen geht noch nicht – Preis und Zahlung müssen erst eingerichtet werden.";
+}
+const plusBtn = document.getElementById("buy-plus-btn");
+if (plusBtn) plusBtn.addEventListener("click", () => planNotReady("GameHub Plus"));
+const unlimitedBtn = document.getElementById("buy-unlimited-btn");
+if (unlimitedBtn) unlimitedBtn.addEventListener("click", () => planNotReady("GameHub Unlimited"));
