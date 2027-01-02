@@ -248,7 +248,7 @@ function buyPlan(plan, price) {
   if (el) el.textContent = plan + " gekauft! Du hast jetzt " + (coins - price) + " Coins übrig.";
 }
 const plusBtn = document.getElementById("buy-plus-btn");
-if (plusBtn) plusBtn.addEventListener("click", () => buyPlan("GameHub Plus", 500));
+if (plusBtn) plusBtn.addEventListener("click", () => buyPlan("GameHub Plus", 200));
 const unlimitedBtn = document.getElementById("buy-unlimited-btn");
-if (unlimitedBtn) unlimitedBtn.addEventListener("click", () => buyPlan("GameHub Unlimited", 1000));
+if (unlimitedBtn) unlimitedBtn.addEventListener("click", () => buyPlan("GameHub Unlimited", 500));
 showCoins();
