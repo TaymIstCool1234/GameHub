@@ -5,7 +5,10 @@ try { games = JSON.parse(localStorage.getItem("gamehub-games") || "[]"); if (!Ar
 function addGame(name) {
   if (!name) return;
   games.push(name);
-  
+  try { localStorage.setItem("gamehub-games", JSON.stringify(games)); } catch (e) {}
+  renderGames();
+}
+
 // Profil bearbeiten – leeres Profil, das man selbst ausfüllen kann (gespeichert im Browser)
 function loadProfile() {
   try {
@@ -54,9 +57,6 @@ if (gameInput) gameInput.addEventListener("keydown", (event) => {
 });
 
 loadProfile();
-
-renderGames();
-}
 
 function renderGames() {
   const list = document.getElementById("game-list");
