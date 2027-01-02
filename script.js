@@ -1,5 +1,6 @@
 // GameHub – kleine Logik für dein Gaming-Profil
-const games = [];
+let games = [];
+try { games = JSON.parse(localStorage.getItem("gamehub-games") || "[]"); if (!Array.isArray(games)) games = []; } catch (e) { games = []; }
 
 function addGame(name) {
   if (!name) return;
