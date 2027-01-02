@@ -229,7 +229,7 @@ console.log("GameHub ist bereit!");
 
 // Coins – Guthaben im Browser, kein echtes Geld
 function getCoins() {
-  try { return parseInt(localStorage.getItem("gamehub-coins") || "1000", 10) || 0; } catch (e) { return 0; }
+  try { return parseInt(localStorage.getItem("gamehub-coins") || "10", 10) || 0; } catch (e) { return 0; }
 }
 function showCoins() {
   const el = document.getElementById("coins-balance");
