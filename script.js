@@ -226,3 +226,29 @@ renderGames();
 // Beispiel: so fügst du später ein Spiel hinzu
 // addGame("Minecraft");
 console.log("GameHub ist bereit!");
+
+// Coins – Guthaben im Browser, kein echtes Geld
+function getCoins() {
+  try { return parseInt(localStorage.getItem("gamehub-coins") || "1000", 10) || 0; } catch (e) { return 0; }
+}
+function showCoins() {
+  const el = document.getElementById("coins-balance");
+  if (el) el.textContent = getCoins();
+}
+function buyPlan(plan, price) {
+  const coins = getCoins();
+  const el = document.getElementById("plans-status");
+  if (coins < price) {
+    if (el) el.textContent = "Nicht genug Coins für " + plan + " – du brauchst " + price + " Coins, hast aber nur " + coins + ".";
+    return;
+  }
+  try { localStorage.setItem("gamehub-coins", String(coins - price)); } catch (e) {}
+  try { localStorage.setItem("gamehub-plan", plan); } catch (e) {}
+  showCoins();
+  if (el) el.textContent = plan + " gekauft! Du hast jetzt " + (coins - price) + " Coins übrig.";
+}
+const plusBtn = document.getElementById("buy-plus-btn");
+if (plusBtn) plusBtn.addEventListener("click", () => buyPlan("GameHub Plus", 500));
+const unlimitedBtn = document.getElementById("buy-unlimited-btn");
+if (unlimitedBtn) unlimitedBtn.addEventListener("click", () => buyPlan("GameHub Unlimited", 1000));
+showCoins();
